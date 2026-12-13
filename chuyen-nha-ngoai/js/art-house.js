@@ -225,7 +225,10 @@
       at('noon afternoon', put(656, FLOOR, p('dad', { pose: 'tool' }))),
       at('morning noon', put(746, FLOOR, p('mom', { pose: 'cook' }))),
       at('afternoon', put(1104, FLOOR, p('mom', { pose: 'reach' }))),
-      at('evening', put(846, FLOOR, p('mom', { mood: 'happy' })) + put(878, FLOOR, p('grandma', { mood: 'happy', glasses: true })) + put(910, FLOOR, p('dad', { mood: 'happy' }))),
+      at('evening', put(820, FLOOR, p('mom', { mood: 'happy' })) + put(850, FLOOR, p('grandma', { mood: 'happy', glasses: true })) + put(882, FLOOR, p('dad', { mood: 'happy' })) + put(912, FLOOR, p('sister', { mood: 'happy' }))),
+      // The sister, from day 3: reading in the bedroom, picking greens at noon, at the table in the evening.
+      at('morning afternoon', put(186, FLOOR, p('sister', { pose: 'read' }))),
+      at('noon', put(1050, FLOOR, p('sister', { mood: 'happy' }))),
       at('morning', put(1160, FLOOR, F.glasses(true, 0.9)) + put(1186, FLOOR, F.cat('play'))),
       at('noon afternoon evening', put(1284, 492, F.cat('sleep', 0.9))),
       put(1336, 518, F.hen(0.8)),
@@ -335,6 +338,9 @@
         break;
       case 'you':
         fig = put(60, 118, F.unknown(1.35));
+        break;
+      case 'hen':
+        fig = put(64, 100, F.hen(2.6));
         break;
       default: {
         const o = { scale: 2.3, mood: kind === 'grandma' ? 'happy' : 'smile', glasses: kind === 'grandma' };

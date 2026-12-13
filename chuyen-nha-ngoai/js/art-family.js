@@ -1,5 +1,5 @@
 /* Website drawings of the family and the animals, as SVG strings.
-   Website illustrations only, not the game's art style (GDD OQ-04 is still open).
+   Website illustrations; the game draws its own in ArtSource/, in the same flat, warm manner.
    Every figure stands with its feet at (0, 0) and faces the viewer. */
 (function () {
   'use strict';
@@ -12,6 +12,8 @@
     grandma: { top: '#8a6a9e', topDark: '#6f5383', bottom: '#45404f', hair: '#dcdae0', scale: 0.96 },
     mom: { top: '#d8674a', topDark: '#b9533a', bottom: '#5a4436', hair: '#2f2420', apron: '#f6ead6', scale: 1 },
     dad: { top: '#4f7cac', topDark: '#3e6592', bottom: '#6d5a43', hair: '#2b2320', scale: 1.07 },
+    // The game's colours for her (ArtSource/palette.mjs), a little shorter than mom.
+    sister: { top: '#5aa39a', topDark: '#468a82', bottom: '#4a4560', hair: '#2a201c', scale: 0.9 },
   };
 
   function eyes(y, mood) {
@@ -33,6 +35,12 @@
         return {
           back: `<circle cx="0" cy="${cy - 17}" r="7" fill="${c}"/>`,
           front: `<path d="M-14.6 ${cy - 1} C-15.5 ${cy - 15} -7 ${cy - 17.5} 0 ${cy - 17.5} C7 ${cy - 17.5} 15.5 ${cy - 15} 14.6 ${cy - 1} C11 ${cy - 9} 5 ${cy - 10.5} 0 ${cy - 10} C-5 ${cy - 10.5} -11 ${cy - 9} -14.6 ${cy - 1} Z" fill="${c}"/>`,
+        };
+      case 'sister':
+        // A bob to the chin with a straight fringe.
+        return {
+          back: `<path d="M-17 ${cy + 9} C-19 ${cy - 20} 19 ${cy - 20} 17 ${cy + 9} Q12 ${cy + 12} 8 ${cy + 8} L-8 ${cy + 8} Q-12 ${cy + 12} -17 ${cy + 9} Z" fill="${c}"/>`,
+          front: `<path d="M-14.8 ${cy - 3} C-15.5 ${cy - 17} 15.5 ${cy - 17} 14.8 ${cy - 3} L14 ${cy - 6} Q0 ${cy - 9} -14 ${cy - 6} Z" fill="${c}"/>`,
         };
       case 'mom':
         return {
@@ -95,7 +103,7 @@
     return (hipY(o) - 49) * (o.scale || 1) * LOOKS[kind].scale;
   }
 
-  // kind: grandma | mom | dad. o: { seated, mood, glasses, pose, scale }
+  // kind: grandma | mom | dad | sister. o: { seated, mood, glasses, pose, scale }
   function person(kind, o = {}) {
     const l = LOOKS[kind];
     const hip = hipY(o);

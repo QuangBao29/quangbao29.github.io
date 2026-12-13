@@ -25,7 +25,7 @@
       sound: 'Tiếng muỗng bát, tiếng nồi reo.',
     },
     yard: {
-      text: 'Luống rau với bình tưới, dây phơi đồ, chuồng gà, băng ghế, và con mèo hay nằm phơi nắng. Ngồi nghỉ trên băng ghế cũng là một cách để sang buổi.',
+      text: 'Luống rau với bình tưới, dây phơi đồ, góc sân chờ một cây khế, chuồng gà, băng ghế, và con mèo hay nằm phơi nắng. Ngồi nghỉ trên băng ghế cũng là một cách để sang buổi.',
       sound: 'Tiếng chim ngoài sân.',
     },
   };
@@ -33,23 +33,25 @@
   // Who is where, from the schedules in Content/npcs.json.
   const WHO = {
     morning: {
+      bedroom: [['Chị', 'đọc sách bên kệ (từ ngày thứ ba, khi chị về)']],
       living: [['Bà', 'cố đọc báo, mà cái kính thì chẳng biết đâu mất'], ['Bố', 'ngồi xem TV']],
       kitchen: [['Mẹ', 'chuẩn bị đồ ăn bên bếp']],
-      yard: [['Mèo', 'đang vờn một thứ gì lấp lánh']],
+      yard: [['Mèo', 'đang vờn một thứ gì lấp lánh'], ['Gà mái', 'bới đất cuối sân']],
     },
     noon: {
       grandma: [['Bà', 'nghỉ trưa trên ghế']],
       living: [['Bố', 'sửa cái kệ']],
       kitchen: [['Mẹ', 'nấu nướng']],
-      yard: [['Mèo', 'nằm ngủ trên băng ghế']],
+      yard: [['Chị', 'nhặt rau giúp mẹ'], ['Mèo', 'nằm ngủ trên băng ghế'], ['Gà mái', 'bới đất cuối sân']],
     },
     afternoon: {
       living: [['Bố', 'vẫn đang sửa cái kệ']],
-      yard: [['Bà', 'ngồi hóng mát'], ['Mẹ', 'phơi đồ'], ['Mèo', 'nằm ngủ trên băng ghế']],
+      bedroom: [['Chị', 'lại đọc sách']],
+      yard: [['Bà', 'ngồi hóng mát'], ['Mẹ', 'phơi đồ'], ['Mèo', 'nằm ngủ trên băng ghế'], ['Gà mái', 'bới đất cuối sân']],
     },
     evening: {
-      kitchen: [['Bà', 'ngồi vào bàn ăn'], ['Mẹ', 'dọn cơm'], ['Bố', 'ngồi vào bàn ăn']],
-      yard: [['Mèo', 'cuộn tròn ngủ trên băng ghế']],
+      kitchen: [['Bà', 'ngồi vào bàn ăn'], ['Mẹ', 'dọn cơm'], ['Bố', 'ngồi vào bàn ăn'], ['Chị', 'ngồi vào bàn ăn']],
+      yard: [['Mèo', 'cuộn tròn ngủ trên băng ghế'], ['Gà mái', 'đã vào chuồng']],
     },
   };
 
@@ -148,8 +150,9 @@
     const form = document.getElementById('dinner-form');
     const list = document.getElementById('dinner-lines');
     const more = document.getElementById('dinner-more');
+    const album = document.getElementById('dinner-album');
     if (!form || !list) return;
-    // As in Content/story.json: at most three things recalled, in the order of its list.
+    // As in Content/story.json: at most three things recalled, in the order of its list, and the album pages of the day.
     const MAX_CALLBACKS = 3;
     const RAIN = {
       saved: 'Nhờ con mà đồ phơi không bị ướt.',
@@ -164,11 +167,20 @@
 
     function render() {
       const recalled = [['mom', VEG[form.elements.veg.value]]];
+      if (form.elements.photo.checked) recalled.push(['grandma', 'Hôm nay con tìm lại được tấm ảnh cũ của bà. Nhìn ảnh mà nhớ cây khế ngày xưa quá.']);
       if (form.elements.glasses.checked) recalled.push(['grandma', 'Nhờ con mà bà lại đọc được báo đấy.']);
       if (RAIN[form.elements.rain.value]) recalled.push(['mom', RAIN[form.elements.rain.value]]);
       if (form.elements.cookie.checked) recalled.push(['mom', 'Hôm nay có đứa ăn vụng bánh trước giờ cơm đấy nhé.']);
       const lines = [['grandma', 'Cả nhà ăn cơm nào.'], ...recalled.slice(0, MAX_CALLBACKS), ['dad', 'No quá. Tối nay cả nhà nghỉ sớm thôi.']];
       if (more) more.hidden = recalled.length <= MAX_CALLBACKS;
+      const pages = [];
+      if (form.elements.glasses.checked) pages.push('Cái kính đi chơi');
+      if (form.elements.photo.checked) pages.push('Ngày ấy ở sân nhà');
+      if (form.elements.veg.value === 'picked') pages.push('Bữa cơm vườn nhà');
+      if (album) {
+        album.hidden = pages.length === 0;
+        album.textContent = `Album ký ức có thêm trang: ${pages.map((page) => `“${page}”`).join(', ')}.`;
+      }
       list.replaceChildren(...lines.map(([who, text]) => {
         const li = document.createElement('li');
         li.className = 'bubble';
