@@ -1,5 +1,5 @@
-/* Website drawings of the house, the story scenes and the portraits, as SVG strings.
-   The five rooms follow the prototype content (Assets/_TalesOfGrandmasHouse/Content), not the real house (GDD OQ-01).
+/* Website drawings of the house and the portraits, as SVG strings.
+   The five rooms follow the game's content (Assets/_TalesOfGrandmasHouse/Content), not the real house (GDD OQ-01).
    Parts drawn for some day phases only carry the classes "at at-<phase>"; style.css hides the rest. */
 (function () {
   'use strict';
@@ -259,74 +259,6 @@
       ${opts.interactive ? labels() + hits : ''}<rect class="dim" width="${W}" height="${H}"/></svg>`;
   }
 
-  // Small scenes for the glasses story, 360 x 220, floor at y 176.
-  function scene(name) {
-    const FL = 176;
-    const room = (wall) => `<rect width="360" height="${FL}" fill="${wall}"/><rect y="${FL - 30}" width="360" height="30" fill="${C.wainscot}"/>
-      <rect y="${FL}" width="360" height="44" fill="${C.floor}"/>${[60, 120, 180, 240, 300].map((x) => `<path d="M${x} ${FL} v44" stroke="rgba(0,0,0,.12)" stroke-width="2"/>`).join('')}`;
-    const yard = (top, bottom) => `<defs><linearGradient id="sc-${name}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>
-      <rect width="360" height="${FL}" fill="url(#sc-${name})"/><path d="M0 140 Q90 110 190 134 T360 128 V${FL} H0 Z" fill="#a9cf8a"/>
-      <rect y="${FL}" width="360" height="44" fill="${C.brick}"/>${[40, 90, 140, 190, 240, 290, 340].map((x) => `<path d="M${x} ${FL} v44" stroke="rgba(0,0,0,.12)" stroke-width="2"/>`).join('')}`;
-    const sofa = (x) => `<rect x="${x}" y="${FL - 62}" width="120" height="48" rx="10" fill="${C.wood}"/><rect x="${x + 6}" y="${FL - 56}" width="52" height="36" rx="8" fill="#d9a066"/><rect x="${x + 62}" y="${FL - 56}" width="52" height="36" rx="8" fill="#d9a066"/>
-      <rect x="${x - 6}" y="${FL - 18}" width="132" height="12" rx="4" fill="${C.woodDark}"/><rect x="${x}" y="${FL - 6}" width="7" height="6" fill="${C.woodDark}"/><rect x="${x + 113}" y="${FL - 6}" width="7" height="6" fill="${C.woodDark}"/>`;
-    const q = (x, y, s = 1) => `<text x="${x}" y="${y}" font-size="${26 * s}" font-weight="800" fill="${C.roofDark}" opacity=".8">?</text>`;
-    const heart = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 6 C-10 -4 -4 -12 0 -6 C4 -12 10 -4 0 6 Z" fill="#e8694a"/>`;
-    const spark = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -10 l2.5 7.5 l7.5 2.5 l-7.5 2.5 l-2.5 7.5 l-2.5 -7.5 l-7.5 -2.5 l7.5 -2.5 Z" fill="#f2b84b"/>`;
-    const p = F.person;
-    let body;
-    switch (name) {
-      case 'ask':
-        body = room(C.wall) + sofa(40) + put(220, FL, p('grandma', { mood: 'squint', scale: 1.5 })) + q(256, 58) + q(274, 82, 0.7);
-        break;
-      case 'promise':
-        body = room(C.wall) + sofa(110) + put(170, FL, p('grandma', { seated: true, mood: 'happy', scale: 1.5 })) + heart(214, 56, 1.4);
-        break;
-      case 'hint':
-        body = room(C.wall) + sofa(30) + put(210, FL, p('grandma', { mood: 'smile', scale: 1.5 })) +
-          `<circle cx="252" cy="70" r="5" fill="#fff"/><circle cx="264" cy="56" r="7" fill="#fff"/><ellipse cx="300" cy="38" rx="44" ry="30" fill="#fff"/>` +
-          put(300, 68, F.cat('sit', 0.75));
-        break;
-      case 'mom':
-        body = `<rect width="360" height="${FL}" fill="${C.kitchenWall}"/><rect y="${FL - 60}" width="360" height="60" fill="#e3dccb"/>` +
-          `<rect y="${FL}" width="360" height="44" fill="${C.floor}"/><rect x="40" y="${FL - 52}" width="100" height="52" fill="#d7cbb6"/><rect x="36" y="${FL - 56}" width="108" height="7" fill="${C.beam}"/>` +
-          `<path d="M66 ${FL - 56} v-16 q24 -8 48 0 v16 Z" fill="#9aa4ab"/><g class="steam"><path d="M80 ${FL - 78} q-6 -10 0 -20 q6 -10 0 -20"/><path d="M98 ${FL - 80} q-6 -10 0 -20 q6 -10 0 -20"/></g>` +
-          put(200, FL, p('mom', { pose: 'wave', scale: 1.5 })) + `<rect x="270" y="${FL - 130}" width="50" height="130" rx="8" fill="#cfe3dc"/><path d="M270 ${FL - 82} h50" stroke="#a9c8bd" stroke-width="3"/>`;
-        break;
-      case 'bedroom':
-        body = room(C.wall) + `<rect x="30" y="${FL - 76}" width="12" height="76" rx="3" fill="${C.wood}"/><rect x="38" y="${FL - 46}" width="160" height="20" rx="6" fill="#f1ece0"/>` +
-          `<rect x="40" y="${FL - 26}" width="156" height="10" fill="${C.woodDark}"/><rect x="46" y="${FL - 58}" width="40" height="14" rx="7" fill="#cfe2ea"/><path d="M130 ${FL - 46} h68 v20 h-68 Z" fill="#e7a55a"/>` +
-          `<g transform="translate(270 92)"><circle r="26" fill="#fff" fill-opacity=".6" stroke="${INK}" stroke-width="6"/><path d="M18 18 l22 22" stroke="${INK}" stroke-width="9" stroke-linecap="round"/></g>` + q(262, 102, 1);
-        break;
-      case 'tasks':
-        body = `<rect width="360" height="220" fill="#f1e4c6"/><g transform="translate(180 112) rotate(-3)">
-          <path d="M-130 -76 Q-66 -88 0 -72 Q66 -88 130 -76 V80 Q66 68 0 84 Q-66 68 -130 80 Z" fill="#fffaf0" stroke="#d8cfbb" stroke-width="2"/>
-          <path d="M0 -72 V84" stroke="#d8cfbb" stroke-width="2"/>
-          ${[-44, -22, 0, 22, 44].map((y) => `<path d="M-112 ${y} h96" stroke="#d9cdb3" stroke-width="3" stroke-linecap="round"/>`).join('')}
-          <circle cx="62" cy="-30" r="18" fill="#ffd36b"/><path d="M28 34 h66 M28 50 h48" stroke="#d9cdb3" stroke-width="3" stroke-linecap="round"/>
-          <path d="M34 4 h46 l-10 -9 M80 4 l-10 9" fill="none" stroke="${C.leaf}" stroke-width="4" stroke-linecap="round"/></g>`;
-        break;
-      case 'yard':
-        body = yard('#bfe3f2', '#fdf0d6') + sun(60, 44, '#ffd36b') + `<path d="M260 80 V${FL} M350 80 V${FL}" stroke="${C.wood}" stroke-width="6"/><path d="M260 86 Q305 98 350 86" fill="none" stroke="#7d8790" stroke-width="2"/>` +
-          put(150, FL, F.glasses(true, 1.3)) + put(200, FL, F.cat('play', 1.35));
-        break;
-      case 'lure':
-        body = yard('#bfe3f2', '#fdf0d6') + sun(60, 44, '#ffd36b') + put(96, FL, F.glasses(true, 1.3)) +
-          `<path d="M232 ${FL} q-2 -14 6 -14 h32 q8 0 6 14 Z" fill="#d8674a"/><ellipse cx="254" cy="${FL - 14}" rx="18" ry="4" fill="#b9533a"/>` +
-          put(212, FL, F.cat('sit', 1.35)) + heart(244, 70, 1.2);
-        break;
-      case 'wait':
-        body = yard('#8fcdea', '#e2f4f8') + sun(180, 34, '#fff0a6') + put(100, FL, F.glasses(true, 1.3)) +
-          `<rect x="196" y="${FL - 34}" width="120" height="10" rx="3" fill="${C.wood}"/><path d="M208 ${FL - 24} v24 M304 ${FL - 24} v24" stroke="${C.woodDark}" stroke-width="7"/>` +
-          put(258, FL - 34, F.cat('sleep', 1.25));
-        break;
-      default:
-        body = room(C.wall) + sofa(30) + put(220, FL, p('grandma', { mood: 'happy', glasses: true, scale: 1.5 })) +
-          spark(270, 50, 1.2) + spark(170, 70, 0.8) + heart(286, 86, 1.1);
-        break;
-    }
-    return `<svg viewBox="0 0 360 220" aria-hidden="true" focusable="false">${body}</svg>`;
-  }
-
   let portraits = 0;
 
   function portrait(kind) {
@@ -336,14 +268,11 @@
       case 'cat':
         fig = put(60, 116, F.cat('sit', 1.7));
         break;
-      case 'you':
-        fig = put(60, 118, F.unknown(1.35));
-        break;
       case 'hen':
         fig = put(64, 100, F.hen(2.6));
         break;
       default: {
-        const o = { scale: 2.3, mood: kind === 'grandma' ? 'happy' : 'smile', glasses: kind === 'grandma' };
+        const o = { scale: kind === 'child' ? 3.2 : 2.3, mood: kind === 'grandma' ? 'happy' : 'smile', glasses: kind === 'grandma' };
         fig = put(60, 54 - F.headY(kind, o), F.person(kind, o));
         break;
       }
@@ -352,5 +281,5 @@
       <circle class="portrait-bg" cx="60" cy="60" r="58"/><g clip-path="url(#${clip})">${fig}</g></svg>`;
   }
 
-  window.TghHouse = { house, scene, portrait, ROOMS, PHASES };
+  window.TghHouse = { house, portrait, ROOMS, PHASES };
 })();

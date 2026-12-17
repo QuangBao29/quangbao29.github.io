@@ -14,6 +14,8 @@
     dad: { top: '#4f7cac', topDark: '#3e6592', bottom: '#6d5a43', hair: '#2b2320', scale: 1.07 },
     // The game's colours for her (ArtSource/palette.mjs), a little shorter than mom.
     sister: { top: '#5aa39a', topDark: '#468a82', bottom: '#4a4560', hair: '#2a201c', scale: 0.9 },
+    // The player, as the game draws them (ArtSource/palette.mjs).
+    child: { top: '#e8b84a', topDark: '#c99a32', bottom: '#4f7c6a', hair: '#3a2a22', scale: 0.72 },
   };
 
   function eyes(y, mood) {
@@ -89,8 +91,6 @@
         return `${arm(`M-15 ${sy} L-18 ${sy + 24}`)}${arm(`M15 ${sy} L25 ${sy + 10}`)}${hand(-18, sy + 26)}
           <path d="M26 ${sy + 9} l12 -16" stroke="#a8744f" stroke-width="2.6" stroke-linecap="round"/>
           <ellipse cx="38.5" cy="${sy - 8}" rx="4.5" ry="3" fill="#a8744f"/>${hand(25, sy + 10)}`;
-      case 'wave':
-        return `${arm(`M-15 ${sy} L-18 ${sy + 24}`)}${arm(`M15 ${sy} L24 ${sy - 14}`)}${hand(-18, sy + 26)}${hand(25, sy - 16)}`;
       default:
         return `${arm(`M-15 ${sy} L-18 ${sy + 24}`)}${arm(`M15 ${sy} L18 ${sy + 24}`)}${hand(-18, sy + 26)}${hand(18, sy + 26)}`;
     }
@@ -103,7 +103,7 @@
     return (hipY(o) - 49) * (o.scale || 1) * LOOKS[kind].scale;
   }
 
-  // kind: grandma | mom | dad | sister. o: { seated, mood, glasses, pose, scale }
+  // kind: grandma | mom | dad | sister | child. o: { seated, mood, glasses, pose, scale }
   function person(kind, o = {}) {
     const l = LOOKS[kind];
     const hip = hipY(o);
@@ -174,12 +174,5 @@
       <path d="M-1 -6 h2 M-13 -7 l-5 -3 M13 -7 l5 -3" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>${g}</g>`;
   }
 
-  // The player is a child whose name, age and look are not chosen yet (GDD D1), so the site draws a blank.
-  function unknown(scale = 1) {
-    return `<g transform="scale(${scale})" fill="none" stroke="#a08a76" stroke-width="2.4" stroke-dasharray="5 5">
-      <circle cx="0" cy="-58" r="14"/><path d="M-15 0 L-14 -34 Q-13 -40 -6 -40 L6 -40 Q13 -40 14 -34 L15 0"/>
-      <text x="0" y="-52" text-anchor="middle" font-size="17" font-weight="700" fill="#a08a76" stroke="none">?</text></g>`;
-  }
-
-  window.TghFamily = { person, headY, cat, hen, glasses, unknown, INK, SKIN };
+  window.TghFamily = { person, headY, cat, hen, glasses, INK, SKIN };
 })();
