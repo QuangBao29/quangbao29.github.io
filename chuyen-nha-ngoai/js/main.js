@@ -17,7 +17,7 @@
       sound: 'Căn phòng yên tĩnh nhất nhà.',
     },
     living: {
-      text: 'Nơi cả nhà hay quây quần. Trên nóc kệ cao, hình như có một chiếc hộp cũ đang chờ ai đó với tới.',
+      text: 'Nơi cả nhà hay quây quần. Trên nóc kệ cao, hình như có một tấm ảnh cũ đang chờ ai đó với tới.',
       sound: 'Tiếng TV xa xa.',
     },
     kitchen: {
@@ -25,7 +25,7 @@
       sound: 'Tiếng muỗng bát, tiếng nồi reo.',
     },
     yard: {
-      text: 'Khoảng sân đầy nắng và gió, có luống rau, con mèo ngủ trên băng ghế, và một góc sân trống mà bà hay nhìn rất lâu.',
+      text: 'Khoảng sân đầy nắng và gió, có luống rau, con mèo ngủ trên băng ghế, và cây khế nhỏ ở góc sân mà bà hay đứng nhìn rất lâu.',
       sound: 'Tiếng chim ngoài sân.',
     },
   };

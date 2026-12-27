@@ -197,6 +197,8 @@
       <path d="M1074 400 V520 M1160 400 V520" stroke="${C.wood}" stroke-width="6"/>
       <path d="M1074 406 Q1117 418 1160 406" fill="none" stroke="#7d8790" stroke-width="2"/>
       ${at('afternoon', clothes)}
+      <rect class="trunk" x="1179" y="436" width="6" height="84" fill="#7a5136"/>
+      <g class="tree"><circle cx="1172" cy="430" r="15"/><circle cx="1192" cy="428" r="15"/><circle cx="1182" cy="412" r="17"/></g>
       <rect x="1206" y="452" width="32" height="46" rx="5" fill="#c9a25e"/><path d="M1214 456 v40 M1222 456 v40 M1230 456 v40" stroke="#b0884a" stroke-width="2"/>
       <rect x="1201" y="496" width="42" height="9" rx="3" fill="#b0884a"/><path d="M1205 505 v15 M1239 505 v15" stroke="#9c7640" stroke-width="5"/>
       <rect x="1256" y="492" width="52" height="8" rx="2" fill="${C.wood}"/><path d="M1262 500 v20 M1302 500 v20" stroke="${C.woodDark}" stroke-width="6"/>
